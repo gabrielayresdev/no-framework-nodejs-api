@@ -45,6 +45,37 @@ class TaskController {
       .writeHead(200)
       .end(JSON.stringify({ results: tasks }));
   }
+
+  async updateTask(req, res) {
+    const { id } = req.params;
+    const { title, description, completed } = req.body;
+    const task = database.select("tasks", {
+      id,
+    });
+
+    if (!task.length)
+      return res
+        .setHeader("Content-Type", "application/json")
+        .writeHead(404)
+        .end(JSON.stringify({ message: "No tasks found", results: [] }));
+
+    const updated_at = new Date();
+
+    const data = {
+      title: title ? title : task[0].title,
+      description: description ? description : task[0].description,
+      completed: completed === undefined ? task[0].completed : completed,
+      created_at: task[0].created_at,
+      updated_at: updated_at,
+    };
+
+    database.update("tasks", id, data);
+
+    return res
+      .setHeader("Content-Type", "application/json")
+      .writeHead(200)
+      .end(JSON.stringify({ message: "Task updated succesfully" }));
+  }
 }
 
 export default new TaskController();
