@@ -1,12 +1,11 @@
+import taskController from "../controllers/taskController.js";
 import { BuildRoutePath } from "../utils/build-route-path.js";
 
 export const routes = [
   {
-    method: "GET",
-    path: BuildRoutePath("/users"),
-    handler: () => {
-      console.log("Listagem de usuários");
-    },
+    method: "POST",
+    path: BuildRoutePath("/task/"),
+    handler: taskController.createTask,
   },
   {
     method: "PUT",
