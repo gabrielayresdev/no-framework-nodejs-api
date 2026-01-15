@@ -20,13 +20,31 @@ class TaskController {
 
     database.insert("tasks", data);
 
-    res
+    return res
       .setHeader("Content-Type", "application/json")
       .writeHead(201)
       .end(JSON.stringify({ message: "Task created succesfully", data }));
   }
 
-  async getTasks(req, res) {}
+  async getTasks(req, res) {
+    const { search, completed } = req.query;
+
+    const tasks = database.select(
+      "tasks",
+      search || completed
+        ? {
+            title: search,
+            description: search,
+            completed: completed,
+          }
+        : null
+    );
+
+    return res
+      .setHeader("Content-Type", "application/json")
+      .writeHead(200)
+      .end(JSON.stringify({ results: tasks }));
+  }
 }
 
 export default new TaskController();

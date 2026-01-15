@@ -25,7 +25,7 @@ export class Database {
     if (search) {
       data = data.filter((row) => {
         return Object.entries(search).some(([key, value]) => {
-          return row[key].includes(value);
+          return String(row[key]).includes(value);
         });
       });
     }

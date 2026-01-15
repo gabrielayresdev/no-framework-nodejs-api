@@ -8,10 +8,8 @@ export const routes = [
     handler: taskController.createTask,
   },
   {
-    method: "PUT",
-    path: BuildRoutePath("/users/:id"),
-    handler: () => {
-      console.log("Edição de um usuário");
-    },
+    method: "GET",
+    path: BuildRoutePath("/tasks"),
+    handler: taskController.getTasks,
   },
 ];
