@@ -23,6 +23,11 @@ export const routes = [
     handler: taskController.updateTask,
   },
   {
+    method: "PATCH",
+    path: BuildRoutePath("/task/:id/"),
+    handler: taskController.changeTaskComplete,
+  },
+  {
     method: "DELETE",
     path: BuildRoutePath("/task/:id/"),
     handler: taskController.deleteTask,
