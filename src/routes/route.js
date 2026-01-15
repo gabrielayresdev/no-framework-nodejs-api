@@ -17,4 +17,9 @@ export const routes = [
     path: BuildRoutePath("/task/:id/"),
     handler: taskController.updateTask,
   },
+  {
+    method: "DELETE",
+    path: BuildRoutePath("/task/:id/"),
+    handler: taskController.deleteTask,
+  },
 ];

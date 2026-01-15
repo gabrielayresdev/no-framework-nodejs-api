@@ -76,6 +76,26 @@ class TaskController {
       .writeHead(200)
       .end(JSON.stringify({ message: "Task updated succesfully" }));
   }
+
+  async deleteTask(req, res) {
+    const { id } = req.params;
+    const task = database.select("tasks", {
+      id,
+    });
+
+    if (!task.length)
+      return res
+        .setHeader("Content-Type", "application/json")
+        .writeHead(404)
+        .end(JSON.stringify({ message: "No tasks found", results: [] }));
+
+    database.delete("tasks", id);
+
+    return res
+      .setHeader("Content-Type", "application/json")
+      .writeHead(200)
+      .end(JSON.stringify({ message: "Task deleted succesfully" }));
+  }
 }
 
 export default new TaskController();
