@@ -46,6 +46,25 @@ class TaskController {
       .end(JSON.stringify({ results: tasks }));
   }
 
+  async getTask(req, res) {
+    const { id } = req.params;
+
+    if (!id)
+      return res
+        .setHeader("Content-Type", "application/json")
+        .writeHead(404)
+        .end(JSON.stringify({ message: "Please, provide an ID", results: [] }));
+
+    const task = database.select("tasks", {
+      id,
+    });
+
+    return res
+      .setHeader("Content-Type", "application/json")
+      .writeHead(200)
+      .end(JSON.stringify({ results: task }));
+  }
+
   async updateTask(req, res) {
     const { id } = req.params;
     const { title, description, completed } = req.body;

@@ -13,6 +13,11 @@ export const routes = [
     handler: taskController.getTasks,
   },
   {
+    method: "GET",
+    path: BuildRoutePath("/tasks/:id"),
+    handler: taskController.getTask,
+  },
+  {
     method: "PUT",
     path: BuildRoutePath("/task/:id/"),
     handler: taskController.updateTask,
