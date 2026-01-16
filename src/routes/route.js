@@ -4,12 +4,12 @@ import { BuildRoutePath } from "../utils/build-route-path.js";
 export const routes = [
   {
     method: "POST",
-    path: BuildRoutePath("/task/"),
+    path: BuildRoutePath("/tasks"),
     handler: taskController.createTask,
   },
   {
     method: "POST",
-    path: BuildRoutePath("/tasks/"),
+    path: BuildRoutePath("/tasks-from-csv"),
     handler: taskController.createTasks,
   },
   {
@@ -24,17 +24,17 @@ export const routes = [
   },
   {
     method: "PUT",
-    path: BuildRoutePath("/task/:id/"),
+    path: BuildRoutePath("/tasks/:id"),
     handler: taskController.updateTask,
   },
   {
     method: "PATCH",
-    path: BuildRoutePath("/task/:id/"),
+    path: BuildRoutePath("/tasks/:id/complete"),
     handler: taskController.changeTaskComplete,
   },
   {
     method: "DELETE",
-    path: BuildRoutePath("/task/:id/"),
+    path: BuildRoutePath("/tasks/:id"),
     handler: taskController.deleteTask,
   },
 ];

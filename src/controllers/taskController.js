@@ -5,7 +5,7 @@ const database = new Database();
 
 class TaskController {
   async createTask(req, res) {
-    const { title, description, completed = false } = req.body;
+    const { title, description, completed_at = null } = req.body;
     const created_at = new Date(),
       updated_at = new Date();
 
@@ -13,7 +13,7 @@ class TaskController {
       id: randomUUID(),
       title,
       description,
-      completed,
+      completed_at,
       created_at,
       updated_at,
     };
@@ -29,7 +29,7 @@ class TaskController {
   async createTasks(req, res) {
     const tasks = req.body;
 
-    tasks.forEach(({ title, description, completed }) => {
+    tasks.forEach(({ title, description }) => {
       const created_at = new Date(),
         updated_at = new Date();
 
@@ -37,7 +37,7 @@ class TaskController {
         id: randomUUID(),
         title,
         description,
-        completed,
+        completed_at: null,
         created_at,
         updated_at,
       };
@@ -53,15 +53,14 @@ class TaskController {
   }
 
   async getTasks(req, res) {
-    const { search, completed } = req.query;
+    const { search } = req.query;
 
     const tasks = database.select(
       "tasks",
-      search || completed
+      search
         ? {
             title: search,
             description: search,
-            completed: completed,
           }
         : null
     );
@@ -139,7 +138,7 @@ class TaskController {
     const data = {
       title: task[0].title,
       description: task[0].description,
-      completed: !task[0].completed,
+      completed: task[0].completed ? null : new Date(),
       created_at: task[0].created_at,
       updated_at: updated_at,
     };
