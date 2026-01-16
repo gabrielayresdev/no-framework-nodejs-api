@@ -26,6 +26,32 @@ class TaskController {
       .end(JSON.stringify({ message: "Task created succesfully", data }));
   }
 
+  async createTasks(req, res) {
+    const tasks = req.body;
+
+    tasks.forEach(({ title, description, completed }) => {
+      const created_at = new Date(),
+        updated_at = new Date();
+
+      const data = {
+        id: randomUUID(),
+        title,
+        description,
+        completed,
+        created_at,
+        updated_at,
+      };
+      database.insert("tasks", data);
+    });
+
+    return res
+      .setHeader("Content-Type", "application/json")
+      .writeHead(201)
+      .end(
+        JSON.stringify({ message: `${tasks.length} tasks created succesfully` })
+      );
+  }
+
   async getTasks(req, res) {
     const { search, completed } = req.query;
 

@@ -8,6 +8,11 @@ export const routes = [
     handler: taskController.createTask,
   },
   {
+    method: "POST",
+    path: BuildRoutePath("/tasks/"),
+    handler: taskController.createTasks,
+  },
+  {
     method: "GET",
     path: BuildRoutePath("/tasks"),
     handler: taskController.getTasks,
